@@ -35,7 +35,7 @@ const EXPERIENCE = [
   {
     company: "NexaS One ERP",
     role: "Desenvolvedor Backend",
-    period: "Fev 2025 – Out 2025",
+    period: "Set 2025 – Out 2025",
     location: "Maringá, PR (Remoto)",
     details: [
       "Desenvolvimento backend de sistemas ERP e BPMS, com foco em arquitetura escalável, integrações e automação de processos.",

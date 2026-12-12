@@ -12,8 +12,8 @@ export interface ExperienceItem {
   skills: string[];
 }
 
-export default function ExperienceCard({ item }: { item: ExperienceItem }) {
-  const [expanded, setExpanded] = useState(false);
+export default function ExperienceCard({ item, defaultOpen = false }: { item: ExperienceItem; defaultOpen?: boolean }) {
+  const [expanded, setExpanded] = useState(defaultOpen);
 
   return (
     <div className="mb-8 last:mb-0 relative w-full">
@@ -24,10 +24,10 @@ export default function ExperienceCard({ item }: { item: ExperienceItem }) {
         </svg>
       </div>
 
-      <div className="cursor-pointer group" role="button" tabIndex={0} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      <div className="cursor-pointer group" onClick={() => setExpanded(!expanded)}>
 
         {/* Título */}
-        <div className="font-semibold text-base sm:text-lg text-[var(--text-primary)] leading-tight">
+        <h3 className="font-semibold text-base sm:text-lg text-[var(--text-primary)] leading-tight">
           {item.url ? (
             <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:underline" onClick={(e) => e.stopPropagation()}>
               {item.company}
@@ -35,7 +35,7 @@ export default function ExperienceCard({ item }: { item: ExperienceItem }) {
           ) : (
             item.company
           )}
-        </div>
+        </h3>
 
         {/* Subtítulos */}
         <div className="mt-1 text-sm sm:text-base text-[var(--text-muted)]">{item.role}</div>
@@ -75,9 +75,10 @@ export default function ExperienceCard({ item }: { item: ExperienceItem }) {
           </div>
         </div>
 
-        <div className="mt-2 text-xs text-[var(--text-dim)] group-hover:text-[var(--text-primary)] transition-colors">
-          {expanded ? "Click to collapse" : "Click to expand"}
-        </div>
+        {/* the click bubbles up to the card, which toggles it */}
+        <button type="button" aria-expanded={expanded} className="mt-2 text-xs text-[var(--text-dim)] group-hover:text-[var(--text-primary)] transition-colors cursor-pointer">
+          {expanded ? "Clique para recolher" : "Clique para expandir"}
+        </button>
       </div>
     </div>
   );

@@ -3,6 +3,8 @@ import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import logo_img from "./icon.png";
+import Image from "next/image";
+import { SITE } from "@/data/site";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Navigation } from "@/components/ui/Navigation";
@@ -14,12 +16,23 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning>
       <body className={spaceGrotesk.className}>
         <ThemeProvider>
           <div className="min-h-screen bg-[var(--bg-secondary)]">
@@ -42,20 +55,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
                     <div className="flex items-center justify-center gap-2 sm:gap-3">
                       <div className="flex w-[20px] h-[20px] sm:w-7 sm:h-7 justify-center items-center rounded-full border border-[var(--border-secondary)] bg-[var(--bg-tertiary)] overflow-hidden shrink-0">
-                        <img src={logo_img.src} alt="Logo" className="w-full h-full object-cover" />
+                        <Image src={logo_img} alt="Logo jgluciano.dev" sizes="28px" className="w-full h-full object-cover" />
                       </div>
 
                       <span className="text-[var(--text-muted)] text-[8px] sm:text-xs font-normal leading-5 text-center sm:text-left">
                         <Link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" className="hover:text-[var(--text-secondary)] transition-colors">CC BY-NC-SA 4.0</Link>
                         {" "}• © 2023 - 2026 {" "}
-                        <Link href="https://www.linkedin.com/in/jgluciano" target="_blank" className="hover:text-[var(--text-secondary)] transition-colors">João Gabriel Luciano</Link>
+                        <Link href={SITE.linkedin} target="_blank" className="hover:text-[var(--text-secondary)] transition-colors">João Gabriel Luciano</Link>
                       </span>
                     </div>
 
                     <div className="flex items-center justify-center gap-2 text-[var(--text-muted)] text-[8px] sm:text-xs font-normal leading-5 mt-1 sm:mt-0">
                       <Link href="/sitemap.xml" target="_blank" className="hover:text-[var(--text-secondary)] transition-colors">sitemap.xml</Link>
-                      <span>•</span>
-                      <Link href="/dmca" target="_blank" className="hover:text-[var(--text-secondary)] transition-colors">DMCA</Link>
                     </div>
                   </footer>
                 </div>

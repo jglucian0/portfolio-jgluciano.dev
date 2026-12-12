@@ -23,7 +23,7 @@ describe('RootLayout', () => {
       </RootLayout>
     );
 
-    const homeLink = screen.getByRole('link', { name: /home/i });
+    const homeLink = screen.getByRole('link', { name: /início/i });
     expect(homeLink).toBeInTheDocument();
 
     const childElement = screen.getByTestId('test-child');

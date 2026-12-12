@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useMounted } from './useMounted';
 import { GitHubCalendar } from 'react-github-calendar';
 import { useTheme } from 'next-themes';
 
 export function GithubGraph() {
-  const [mounted, setMounted] = useState(false);
-  const { theme, resolvedTheme } = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
+  const { resolvedTheme } = useTheme();
 
   if (!mounted) {
     return (

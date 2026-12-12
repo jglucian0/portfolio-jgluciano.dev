@@ -7,8 +7,8 @@ export function Navigation() {
   const pathname = usePathname();
 
   const navItems = [
-    { name: 'home', path: '/' },
-    { name: 'projects', path: '/projects' }
+    { name: 'início', path: '/' },
+    { name: 'projetos', path: '/projects' }
   ];
 
   return (

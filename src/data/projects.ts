@@ -1,4 +1,7 @@
+import type { Dictionary } from "@/i18n/dictionaries";
+
 export interface Project {
+  id: keyof Dictionary["projects"]["descriptions"];
   name: string;
   description: string;
   techs: string;
@@ -8,41 +11,47 @@ export interface Project {
   productLabel?: string;
 }
 
-export const PROJECTS: Project[] = [
+type ProjectBase = Omit<Project, "description">;
+
+const PROJECT_BASE: ProjectBase[] = [
   {
+    id: "brasko",
     name: "Brasko",
-    description: "SaaS multiloja em produção para restaurantes e deliverys: cardápio digital próprio, PDV, salão, app de entregador, estoque, financeiro e atendente de IA no WhatsApp, com 0% de comissão por pedido. 2.567 testes em 306 arquivos.",
     techs: "Next.js 15, TypeScript, Drizzle ORM, Neon Postgres, Cloudflare Workers",
     language: "TypeScript",
     url: "https://usebrasko.com.br",
     productLabel: "usebrasko.com.br"
   },
   {
+    id: "fsm",
     name: "FSM — Field Service Management",
-    description: "Sistema de gestão para prestadores de serviço em campo, em monólito modular com Clean Architecture e TDD.",
     techs: "Java 21, Spring Boot 3.3, PostgreSQL, Docker, ArchUnit, Testcontainers",
     language: "Java",
     url: "https://github.com/jglucian0/fsm"
   },
   {
+    id: "garimpei",
     name: "Garimpei API REST",
-    description: "API RESTful que extrai preço, título, imagem e link de marketplaces para afiliados, de forma rápida e segura.",
-    techs: "JavaScript, Node.js, APIs RESTful",
+    techs: "JavaScript, Node.js, RESTful APIs",
     language: "JavaScript",
     url: "https://github.com/jglucian0/garimpei-api-rest"
   },
   {
+    id: "tabnews",
     name: "Clone TabNews",
-    description: "Implementação do TabNews (curso.dev) com testes automatizados, padronização de erros e CI/CD.",
-    techs: "JavaScript, Node.js, testes automatizados, CI/CD",
+    techs: "JavaScript, Node.js, CI/CD",
     language: "JavaScript",
     url: "https://github.com/jglucian0/clone-tabnews"
   },
   {
+    id: "taskManager",
     name: "Task Manager CLI",
-    description: "Gerenciador de tarefas em Python puro, com POO, organização modular e persistência em JSON.",
-    techs: "Python, POO, JSON",
+    techs: "Python, JSON",
     language: "Python",
     url: "https://github.com/jglucian0/task-manager-cli"
   }
 ];
+
+export function getProjects(dict: Dictionary): Project[] {
+  return PROJECT_BASE.map((p) => ({ ...p, description: dict.projects.descriptions[p.id] }));
+}

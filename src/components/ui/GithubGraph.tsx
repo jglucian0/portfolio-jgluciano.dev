@@ -2,9 +2,9 @@
 
 import { useMounted } from './useMounted';
 import { GitHubCalendar } from 'react-github-calendar';
-import { useTheme } from 'next-themes';
+import { useTheme } from './theme';
 
-export function GithubGraph() {
+export function GithubGraph({ totalCountLabel }: { totalCountLabel: string }) {
   const mounted = useMounted();
   const { resolvedTheme } = useTheme();
 
@@ -29,7 +29,7 @@ export function GithubGraph() {
             dark: ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353'],
           }}
           labels={{
-            totalCount: '{{count}} contribuições no último ano',
+            totalCount: totalCountLabel,
           }}
         />
       </div>

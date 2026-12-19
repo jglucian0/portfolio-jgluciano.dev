@@ -6,6 +6,7 @@ import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
   project: Project;
+  stackLabel: string;
 }
 
 const languageIcons: Record<Project["language"], JSX.Element> = {
@@ -15,7 +16,7 @@ const languageIcons: Record<Project["language"], JSX.Element> = {
   TypeScript: <SiTypescript className="text-blue-500" size={14} />
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, stackLabel }: ProjectCardProps) {
   return (
     <div className="flex flex-col gap-3 p-5 rounded-lg border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--text-muted)] transition-colors h-full">
       <div className="flex items-center gap-2">
@@ -34,7 +35,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       {/* Exibe a stack de forma discreta em texto (sem quebrar o visual original) */}
       <p className="text-[12px] text-[var(--text-dim)] leading-relaxed">
-        <span className="font-semibold text-[var(--text-muted)]">Stack: </span>
+        <span className="font-semibold text-[var(--text-muted)]">{stackLabel} </span>
         {project.techs}
       </p>
 

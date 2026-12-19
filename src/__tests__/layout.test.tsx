@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import RootLayout from '@/app/layout';
+import RootLayout from '@/app/[lang]/layout';
 
-jest.mock('next-themes', () => ({
-  ThemeProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  useTheme: () => ({ theme: 'dark', setTheme: jest.fn() }),
+jest.mock('next/navigation', () => ({
+  notFound: () => { throw new Error('NEXT_NOT_FOUND'); },
+  usePathname: () => '/pt',
 }));
 
 describe('RootLayout', () => {
@@ -16,17 +16,25 @@ describe('RootLayout', () => {
     jest.restoreAllMocks();
   });
 
-  it('deve renderizar o layout com children sem quebrar', () => {
+  it('deve renderizar o layout com children sem quebrar', async () => {
     render(
-      <RootLayout>
-        <div data-testid="test-child">Conteúdo de Teste</div>
-      </RootLayout>
+      await RootLayout({
+        children: <div data-testid="test-child">Conteúdo de Teste</div>,
+        params: Promise.resolve({ lang: 'pt' }),
+      })
     );
 
-    const homeLink = screen.getByRole('link', { name: /início/i });
-    expect(homeLink).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /início/i })).toBeInTheDocument();
+    expect(screen.getByTestId('test-child')).toBeInTheDocument();
+  });
 
-    const childElement = screen.getByTestId('test-child');
-    expect(childElement).toBeInTheDocument();
+  it('exibe o seletor de idioma com os três idiomas', async () => {
+    render(
+      await RootLayout({ children: <div />, params: Promise.resolve({ lang: 'en' }) })
+    );
+
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('link', { name: 'ES' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /home/i })).toBeInTheDocument();
   });
 });

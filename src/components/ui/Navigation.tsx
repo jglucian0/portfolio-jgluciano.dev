@@ -2,17 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { Locale } from "@/i18n/config";
 
-export function Navigation() {
+interface NavigationProps {
+  lang: Locale;
+  labels: { home: string; projects: string; mainNav: string };
+}
+
+export function Navigation({ lang, labels }: NavigationProps) {
   const pathname = usePathname();
 
   const navItems = [
-    { name: 'início', path: '/' },
-    { name: 'projetos', path: '/projects' }
+    { name: labels.home, path: `/${lang}` },
+    { name: labels.projects, path: `/${lang}/projects` }
   ];
 
   return (
-    <div className="flex justify-between items-start gap-0">
+    <nav aria-label={labels.mainNav} className="flex justify-between items-start gap-0">
       {navItems.map((item) => {
         const isActive = pathname === item.path;
 
@@ -31,6 +37,6 @@ export function Navigation() {
           </span>
         );
       })}
-    </div>
+    </nav>
   );
 }

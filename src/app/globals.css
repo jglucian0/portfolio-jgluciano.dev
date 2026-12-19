@@ -1,22 +1,8 @@
 @import "tailwindcss";
 
 @layer base {
+  /* dark is the default so a page load never flashes light; .light overrides it */
   :root {
-    --bg-primary: #f3f4f6;
-    --bg-secondary: #f3f4f6;
-    --bg-tertiary: #e5e7eb;
-    --bg-card: #f9fafb;
-    --border-primary: #d1d5dc;
-    --border-secondary: #e5e7eb;
-    --text-primary: #111827;
-    --text-secondary: #374151;
-    --text-muted: #6b7280;
-    --text-dim: #9ca3af;
-    --accent: #3f9682;
-    --timeline: #e5e7eb;
-  }
-
-  .dark {
     --bg-primary: #121212;
     --bg-secondary: #121212;
     --bg-tertiary: #0a0a0a;
@@ -29,6 +15,21 @@
     --text-dim: #737373;
     --accent: #3f9682;
     --timeline: #404040;
+  }
+
+  .light {
+    --bg-primary: #f3f4f6;
+    --bg-secondary: #f3f4f6;
+    --bg-tertiary: #e5e7eb;
+    --bg-card: #f9fafb;
+    --border-primary: #d1d5dc;
+    --border-secondary: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #6b7280;
+    --text-dim: #9ca3af;
+    --accent: #3f9682;
+    --timeline: #e5e7eb;
   }
 
   * {

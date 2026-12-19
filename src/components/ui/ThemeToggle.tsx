@@ -1,9 +1,9 @@
 'use client';
 
-import { useTheme } from "next-themes";
+import { useTheme } from "./theme";
 import { useMounted } from "./useMounted";
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
 
@@ -12,7 +12,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      aria-label="Alternar tema"
+      aria-label={label}
       className="flex w-8 h-8 justify-center items-center rounded-full hover:bg-[var(--border-primary)] transition-colors text-[var(--text-muted)] hover:text-[var(--text-primary)]"
     >
       {theme === "dark" ? (

@@ -5,9 +5,15 @@ import { FaGithub } from "react-icons/fa";
 import { GithubGraph } from "@/components/ui/GithubGraph";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ContactCta } from "@/components/ui/ContactCta";
-import { PROJECTS } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { useParams } from "next/navigation";
+import { isLocale, DEFAULT_LOCALE } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 
 export default function Projects() {
+  const { lang } = useParams<{ lang: string }>();
+  const dict = getDictionary(isLocale(lang) ? lang : DEFAULT_LOCALE);
+  const PROJECTS = getProjects(dict);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const graphRef = useRef<HTMLDivElement>(null);
@@ -39,7 +45,7 @@ export default function Projects() {
 
         <div className="w-full mt-2">
           <h1 className="text-sm md:text-[13px] font-bold text-[var(--text-primary)] uppercase tracking-wide leading-relaxed w-full">
-            Projetos de backend: APIs RESTful, sistemas ERP/SaaS e produtos em produção.
+            {dict.projects.h1}
           </h1>
         </div>
 
@@ -47,12 +53,12 @@ export default function Projects() {
           <div className="flex items-center gap-2 mb-4 md:mb-6">
             <FaGithub size={16} className="text-[var(--text-primary)]" />
             <h2 className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider">
-              GITHUB
+              {dict.projects.github}
             </h2>
           </div>
           <div ref={graphRef} className="w-full overflow-x-auto pb-2">
             <div className="min-w-[600px] md:min-w-full">
-              <GithubGraph />
+              <GithubGraph totalCountLabel={dict.projects.contributions} />
             </div>
           </div>
         </section>
@@ -64,7 +70,7 @@ export default function Projects() {
             <div className="flex items-center gap-2 mb-3">
               <FaGithub size={16} className="text-[var(--text-primary)]" />
               <h2 className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider">
-                Projetos
+                {dict.projects.heading}
               </h2>
             </div>
 
@@ -78,7 +84,7 @@ export default function Projects() {
                   key={project.name}
                   className="relative block w-full shrink-0 snap-center h-full hover:-translate-y-1.5 transition-transform duration-300"
                 >
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} stackLabel={dict.projects.stack} />
                 </div>
               ))}
             </div>
@@ -88,7 +94,7 @@ export default function Projects() {
                 <button
                   key={idx}
                   onClick={() => scrollTo(idx)}
-                  aria-label={`Ir para o projeto ${idx + 1}`}
+                  aria-label={`${dict.projects.goTo} ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === idx
                     ? "w-4 bg-[var(--text-primary)]"
                     : "w-1.5 bg-[var(--border-primary)] hover:bg-[var(--text-muted)]"
@@ -104,14 +110,14 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="text-sm font-medium text-[var(--text-secondary)] hover:underline underline-offset-4 transition-all flex items-center gap-2"
               >
-                Veja mais no GitHub <FaGithub size={14} />
+                {dict.projects.seeMore} <FaGithub size={14} />
               </a>
             </div>
           </div>
         </section>
       </div>
 
-      <ContactCta />
+      <ContactCta dict={dict.contact} />
     </div>
   );
 }

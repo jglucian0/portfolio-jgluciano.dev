@@ -12,7 +12,7 @@ export interface ExperienceItem {
   skills: string[];
 }
 
-export default function ExperienceCard({ item, defaultOpen = false }: { item: ExperienceItem; defaultOpen?: boolean }) {
+export default function ExperienceCard({ item, labels, defaultOpen = false }: { item: ExperienceItem; labels: { collapse: string; expand: string }; defaultOpen?: boolean }) {
   const [expanded, setExpanded] = useState(defaultOpen);
 
   return (
@@ -77,7 +77,7 @@ export default function ExperienceCard({ item, defaultOpen = false }: { item: Ex
 
         {/* the click bubbles up to the card, which toggles it */}
         <button type="button" aria-expanded={expanded} className="mt-2 text-xs text-[var(--text-dim)] group-hover:text-[var(--text-primary)] transition-colors cursor-pointer">
-          {expanded ? "Clique para recolher" : "Clique para expandir"}
+          {expanded ? labels.collapse : labels.expand}
         </button>
       </div>
     </div>
